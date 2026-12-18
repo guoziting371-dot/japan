@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Q版日本双人旅行攻略小游戏 · 赣州→香港→本州→北海道大环线</title>
+<style>
+  :root {
+    --sea-light: #e7f6fb;
+    --sea-mid: #cbeaf4;
+    --sea-deep: #9ed4e8;
+    --sakura: #ffb7c5;
+    --sakura-deep: #f27c96;
+    --fuji-white: #fffdf9;
+    --paper: #fffaf0;
+    --paper-card: #fffdf7;
+    --onsen-orange: #ff9c59;
+    --onsen-deep: #e8722a;
+    --butter-yellow: #fff1b8;
+    --butter-deep: #f0c954;
+    --mint: #7bc4a4;
+    --enoden-green: #2f7d57;
+    --ink: #463a35;
+    --ink-soft: #7b6c63;
+    --line: #e9dfd1;
+    --shadow: 0 8px 24px rgba(70, 58, 53, 0.12);
+    --shadow-sm: 0 4px 12px rgba(70, 58, 53, 0.08);
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, #e2f4fa 0%, #fff6ec 52%, #ffeef2 100%);
+    overflow: hidden;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    background: rgba(255, 250, 240, 0.55);
+  }
+
+  @media (min-width: 960px) {
+    body {
+      padding: 14px;
+    }
+    .app {
+      height: calc(100dvh - 28px);
+      border-radius: 28px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 50px rgba(70, 58, 53, 0.14);
+      overflow: hidden;
+    }
+  }
+
+  /* ===== 顶部进度条 ===== */
+  .topbar {
+    flex: 0 0 auto;
+    padding: 10px 14px 8px;
+    background: linear-gradient(180deg, rgba(255, 253, 247, 0.96), rgba(255, 248, 236, 0.92));
+    border-bottom: 1.5px dashed #e6d8c5;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--sakura), var(--onsen-orange));
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 17px;
+    box-shadow: 0 3px 8px rgba(242, 124, 150, 0.35);
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .chip-btn {
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    box-shadow: 0 2px 5px rgba(70, 58, 53, 0.05);
+  }
+
+  .chip-btn:active {
+    transform: scale(0.95);
+  }
+
+  .chip-btn.active {
+    background: #ffeef2;
+    border-color: var(--sakura-deep);
+    color: #b8425e;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: #efe5d8;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #e4d6c4;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 6.6%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--sea-deep), var(--mint), var(--butter-deep), var(--onsen-orange), var(--sakura-deep));
+    transition: width 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .progress-stat {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .progress-stat strong {
+    color: var(--onsen-deep);
+  }
+
+  /* ===== 主体区域 ===== */
+  .main {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  @media (min-width: 960px) {
+    .main {
+      flex-direction: row;
+    }
+  }
+
+  /* ===== 地图舞台 ===== */
+  .map-stage {
+    flex: 1 1 56%;
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #cfecf7 0%, #e5f5fa 58%, #d7eff7 100%);
+  }
+
+  @media (min-width: 960px) {
+    .map-stage {
+      flex: 1 1 60%;
+      border-right: 1.5px dashed #e6d8c5;
+    }
+  }
+
+  .map-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  /* 夜晚滤镜覆盖层 */
+  .night-overlay {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+  }
+
+  .night-overlay.on {
+    opacity: 1;
+  }
+
+  /* 浮层工具按钮 */
+  .map-hud-tl {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    z-index: 10;
+    max-width: calc(100% - 120px);
+  }
+
+  .map-hud-tr {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+  }
+
+  .hud-pill {
+    background: rgba(255, 253, 247, 0.92);
+    border: 1.5px solid #e6d8c5;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(4px);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .hud-pill:active {
+    transform: scale(0.95);
+  }
+
+  .hud-pill.off {
+    opacity: 0.68;
+    background: rgba(250, 245, 236, 0.8);
+  }
+
+  .hud-pill.branch-on {
+    background: #fff4d6;
+    border-color: var(--butter-deep);
+    color: #8c6408;
+  }
+
+  .travel-banner {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: rgba(255, 253, 247, 0.96);
+    border: 2px solid var(--sakura);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    white-space: nowrap;
+    z-index: 12;
+  }
+
+  .travel-banner.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .stamp-toast {
+    position: absolute;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.6) rotate(-14deg);
+    background: rgba(255, 253, 247, 0.96);
+    border: 2.5px solid #d95d6c;
+    color: #c94555;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 20px rgba(201, 69, 85, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 15;
+    white-space: nowrap;
+    transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .stamp-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1) rotate(-4deg);
+  }
+
+  /* 站点圆点交互动画 */
+  .station-node {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .station-node:hover .pin-core {
+    filter: brightness(1.06);
+  }
+
+  @keyframes pulseRing {
+    0% { transform: scale(0.85); opacity: 0.85; }
+    100% { transform: scale(1.75); opacity: 0; }
+  }
+
+  .active-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseRing 1.7s ease-out infinite;
+  }
+
+  @keyframes driftCloud {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(12px); }
+  }
+
+  .cloud-drift-1 { animation: driftCloud 12s ease-in-out infinite; }
+  .cloud-drift-2 { animation: driftCloud 16s ease-in-out infinite reverse; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 2.2s ease-in-out infinite;
+  }
+
+  @keyframes waveShift {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(8px); }
+  }
+
+  .wave-anim { animation: waveShift 6s ease-in-out infinite; }
+
+  @keyframes tunaHop {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-5px) rotate(6deg); }
+  }
+
+  .tuna-hop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tunaHop 2.6s ease-in-out infinite;
+  }
+
+  @keyframes steamRise {
+    0% { transform: translateY(2px) scaleX(0.9); opacity: 0; }
+    40% { opacity: 0.85; }
+    100% { transform: translateY(-10px) scaleX(1.1); opacity: 0; }
+  }
+
+  .steam-1 { animation: steamRise 1.8s ease-out infinite; }
+  .steam-2 { animation: steamRise 1.8s ease-out 0.6s infinite; }
+  .steam-3 { animation: steamRise 1.8s ease-out 1.2s infinite; }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3.5px); }
+  }
+
+  .hero-bob {
+    animation: bob 1.15s ease-in-out infinite;
+  }
+
+  .hero-walk {
+    animation: walkHop 0.42s ease-in-out infinite;
+  }
+
+  @keyframes walkHop {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-6px) rotate(2deg); }
+  }
+
+  @keyframes swayHang {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .hang-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: swayHang 0.9s ease-in-out infinite;
+  }
+
+  @keyframes floatBubble {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-4px) scale(1.06); }
+  }
+
+  .bubble-float {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: floatBubble 1.8s ease-in-out infinite;
+  }
+
+  @keyframes routeDash {
+    from { stroke-dashoffset: 24; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .dash-move {
+    animation: routeDash 1.2s linear infinite;
+  }
+
+  @keyframes sakuraFall {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translate(18px, 34px) rotate(160deg); opacity: 0; }
+  }
+
+  .sakura-1 { animation: sakuraFall 5.5s linear infinite; }
+  .sakura-2 { animation: sakuraFall 6.8s linear 1.8s infinite; }
+  .sakura-3 { animation: sakuraFall 6.0s linear 3.2s infinite; }
+
+  /* ===== 底部/右侧攻略卡片面板 ===== */
+  .panel {
+    flex: 0 0 auto;
+    max-height: 48%;
+    background: var(--paper-card);
+    border-top: 2px solid #ecdcc8;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -8px 28px rgba(70, 58, 53, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 15;
+  }
+
+  @media (min-width: 960px) {
+    .panel {
+      flex: 0 0 410px;
+      max-height: none;
+      border-top: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+
+  .panel-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 12px 14px 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .panel-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .panel-scroll::-webkit-scrollbar-thumb {
+    background: #e2d4c2;
+    border-radius: 999px;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .tag-day { background: #e2f4fa; color: #246a87; }
+  .tag-night { background: #ffe8d6; color: #c45b18; }
+  .tag-trans { background: #fff3c9; color: #8c6408; }
+  .tag-bonus { background: #ffe9ef; color: #c14464; }
+
+  .step-title {
+    font-size: 18px;
+    font-weight: 900;
+    margin: 0;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  /* Q版小印章 */
+  .mini-stamp {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2.5px dashed #d45b68;
+    background: #fff5f6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: rotate(-10deg);
+    box-shadow: inset 0 0 0 2px rgba(212, 91, 104, 0.2);
+    color: #c24250;
+    font-weight: 900;
+    font-size: 10px;
+    line-height: 1.15;
+    padding: 3px;
+    opacity: 0.35;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .mini-stamp.stamped {
+    opacity: 1;
+    border-style: solid;
+    transform: rotate(-7deg) scale(1);
+  }
+
+  .mini-stamp .stamp-icon {
+    font-size: 17px;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  /* 小人对话气泡 */
+  .dialogue-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: linear-gradient(135deg, #fff6e8, #fff0f4);
+    border: 1.5px solid #f2dce0;
+    border-radius: 16px;
+    padding: 9px 11px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .dialogue-avatars {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .avatar-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    box-shadow: 0 2px 6px rgba(70, 58, 53, 0.12);
+  }
+
+  .avatar-a { background: #ffd8e2; z-index: 2; }
+  .avatar-b { background: #cdecf7; margin-left: -8px; }
+
+  .dialogue-content {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .dialogue-speaker {
+    font-weight: 800;
+    color: #c24250;
+    margin-right: 4px;
+  }
+
+  .desc-text {
+    font-size: 13px;
+    line-height: 1.62;
+    color: #554841;
+    margin: 0 0 9px;
+  }
+
+  .highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .hl-item {
+    font-size: 11.5px;
+    background: #f8f2e7;
+    border: 1px solid #eadfce;
+    color: #5b4c42;
+    padding: 4px 9px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stay-row {
+    font-size: 12px;
+    color: #8f4e1d;
+    background: #fff2e4;
+    border: 1px solid #f7d8bc;
+    border-radius: 11px;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+  }
+
+  /* 洞爷湖小分支按钮 */
+  .branch-card {
+    background: #fff8df;
+    border: 1.5px dashed #e6be4c;
+    border-radius: 14px;
+    padding: 9px 11px;
+    margin-bottom: 10px;
+  }
+
+  .branch-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #805b06;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .branch-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .branch-btn {
+    border: 1.5px solid #e6cfa0;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 7px 8px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .branch-btn.selected {
+    background: #ffe08a;
+    border-color: #d69c18;
+    color: #5c3f00;
+    box-shadow: 0 2px 6px rgba(214, 156, 24, 0.25);
+  }
+
+  .branch-note {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: #705419;
+    line-height: 1.45;
+  }
+
+  /* 彩蛋提示 */
+  .egg-box {
+    background: #eef9f4;
+    border: 1.5px solid #bfe6d3;
+    border-radius: 12px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #25684d;
+    line-height: 1.48;
+    margin-bottom: 8px;
+  }
+
+  /* ===== 底部控制按钮栏 ===== */
+  .controls {
+    flex: 0 0 auto;
+    padding: 9px 12px calc(10px + env(safe-area-inset-bottom));
+    background: #fffaf2;
+    border-top: 1.5px dashed #e6d8c5;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ctrl-main {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr;
+    gap: 8px;
+  }
+
+  .ctrl-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-prev {
+    background: #f2e8da;
+    color: var(--ink);
+    border: 1.5px solid #e1d2be;
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--onsen-orange), var(--sakura-deep));
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(242, 124, 150, 0.35);
+  }
+
+  .btn-summary {
+    background: linear-gradient(135deg, #f2be42, #ff964f);
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(242, 168, 66, 0.35);
+  }
+
+  .mini-ctrl {
+    flex: 1;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .mini-ctrl.on {
+    background: #e4f5fc;
+    border-color: var(--sea-deep);
+    color: #1f6582;
+  }
+
+  /* 站点快捷进度点 */
+  .step-dots {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 2px 1px 4px;
+    scrollbar-width: none;
+    margin-bottom: 6px;
+  }
+  .step-dots::-webkit-scrollbar { display: none; }
+
+  .step-dot {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid #dfd2c0;
+    background: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .step-dot.visited {
+    background: #ffe8ee;
+    border-color: var(--sakura-deep);
+    color: #b8425e;
+  }
+
+  .step-dot.current {
+    background: var(--onsen-orange);
+    border-color: var(--onsen-deep);
+    color: #fff;
+    transform: scale(1.12);
+    box-shadow: 0 2px 8px rgba(232, 114, 42, 0.35);
+  }
+
+  /* ===== 弹窗（通关手账 / 印章墙 / 行程清单） ===== */
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 46, 40, 0.45);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 100;
+  }
+
+  .modal-mask.open {
+    display: flex;
+    animation: fadeIn 0.22s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 620px;
+    max-height: 88dvh;
+    background: var(--paper);
+    border: 3px solid #f5dfc5;
+    border-radius: 26px;
+    box-shadow: 0 20px 60px rgba(58, 46, 40, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-head {
+    padding: 14px 18px 12px;
+    background: linear-gradient(135deg, #ffeef2, #fff4d9, #e5f6fb);
+    border-bottom: 2px dashed #e6d8c5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid #e6d8c5;
+    background: #fff;
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .modal-body {
+    padding: 14px 16px 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .summary-hero {
+    background: linear-gradient(135deg, #fff, #fff8eb);
+    border: 1.5px solid #f0dfc8;
+    border-radius: 18px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .stat-num {
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--onsen-deep);
+    line-height: 1.2;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+
+  .sec-title {
+    font-size: 13.5px;
+    font-weight: 900;
+    margin: 12px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+  }
+
+  .trans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .trans-card {
+    background: #fff;
+    border: 1.5px solid #ece0cf;
+    border-radius: 12px;
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .trans-card span.cnt {
+    color: var(--sakura-deep);
+    font-weight: 900;
+  }
+
+  .stamp-wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .wall-stamp {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px dashed #d6c8b6;
+    background: #faf5ec;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #b4a390;
+    transform: rotate(-6deg);
+    cursor: pointer;
+  }
+
+  .wall-stamp.collected {
+    border: 2.5px solid #d45b68;
+    background: #fff5f6;
+    color: #bc3f4e;
+    box-shadow: inset 0 0 0 2px rgba(212, 91, 104, 0.16), 0 3px 8px rgba(212, 91, 104, 0.14);
+  }
+
+  .wall-stamp .ws-ico {
+    font-size: 20px;
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+
+  .itin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .itin-row {
+    background: #fff;
+    border: 1.5px solid #efe4d6;
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .itin-row:hover {
+    background: #fff8ee;
+  }
+
+  .itin-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .itin-idx {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffe8d6;
+    color: #b85816;
+    font-size: 11px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .itin-name {
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .itin-meta {
+    font-size: 11px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 顶部紧凑状态栏 -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-badge">🗾</div>
+        <div class="brand-text">
+          <div class="brand-title">Q版日本双人旅行手账</div>
+          <div class="brand-sub" id="topSub">第 1 天 · 0 晚 · 赣州 → 香港</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn" id="btnSound" title="开关音效">🔔 音效</button>
+        <button class="chip-btn" id="btnStampWall">💮 印章墙</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-stat" id="progressStat">已打卡 <strong>1 / 15</strong> 站 · 住宿 <strong>0 / 14</strong> 晚</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 左侧/上部手绘 SVG 地图 -->
+    <section class="map-stage" aria-label="日本双人旅行手绘地图">
+      <div class="map-hud-tl">
+        <button class="hud-pill branch-on" id="btnToggleBranches">🗺️ 小樽支线：显示</button>
+        <button class="hud-pill" id="btnViewMode">🔍 视角：全景</button>
+      </div>
+      <div class="map-hud-tr">
+        <button class="hud-pill" id="btnOpenList">📋 全程</button>
+      </div>
+
+      <div class="stamp-toast" id="stampToast">💮 获得印章！</div>
+      <div class="travel-banner" id="travelBanner">✈️ 正在前往下一站…</div>
+
+      <svg id="mapSvg" class="map-svg" viewBox="0 0 900 760" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c3e6f4"/>
+            <stop offset="55%" stop-color="#daf1f9"/>
+            <stop offset="100%" stop-color="#bee4f2"/>
+          </linearGradient>
+          <linearGradient id="landGrad" x1="0" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#f7f4e8"/>
+            <stop offset="50%" stop-color="#edf4e4"/>
+            <stop offset="100%" stop-color="#f5ecd8"/>
+          </linearGradient>
+          <linearGradient id="hokkaidoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4cc"/>
+            <stop offset="55%" stop-color="#f1f5dc"/>
+            <stop offset="100%" stop-color="#ffecc4"/>
+          </linearGradient>
+          <linearGradient id="chinaGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fceee0"/>
+            <stop offset="100%" stop-color="#f5e3d0"/>
+          </linearGradient>
+          <linearGradient id="nightGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(26, 36, 72, 0.56)"/>
+            <stop offset="100%" stop-color="rgba(42, 54, 98, 0.36)"/>
+          </linearGradient>
+          <filter id="landShadow" x="-10%" y="-10%" width="125%" height="125%">
+            <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5d9cb4" flood-opacity="0.28"/>
+          </filter>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#463a35" flood-opacity="0.22"/>
+          </filter>
+        </defs>
+
+        <!-- 海洋背景 -->
+        <rect x="-120" y="-120" width="1140" height="1000" fill="url(#seaGrad)"/>
+
+        <!-- 柔和海浪装饰 -->
+        <g class="wave-anim" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.65">
+          <path d="M 190 360 q 12 -8 24 0 t 24 0"/>
+          <path d="M 270 430 q 10 -7 20 0 t 20 0"/>
+          <path d="M 330 270 q 12 -8 24 0 t 24 0"/>
+          <path d="M 410 190 q 12 -8 24 0 t 24 0"/>
+          <path d="M 740 420 q 14 -8 28 0 t 28 0"/>
+          <path d="M 720 510 q 12 -8 24 0 t 24 0"/>
+          <path d="M 360 665 q 12 -7 24 0 t 24 0"/>
+          <path d="M 770 210 q 10 -6 20 0 t 20 0"/>
+          <path d="M 88 470 q 10 -7 20 0 t 20 0"/>
+        </g>
+
+        <!-- 装饰浮云 -->
+        <g class="cloud-drift-1" fill="#ffffff" opacity="0.82">
+          <path d="M 105 180 a 16 14 0 0 1 30 -4 a 20 18 0 0 1 36 4 a 14 12 0 0 1 16 16 h -82 a 12 12 0 0 1 0 -16 z"/>
+        </g>
+        <g class="cloud-drift-2" fill="#ffffff" opacity="0.78">
+          <path d="M 755 92 a 14 12 0 0 1 26 -3 a 18 15 0 0 1 32 3 a 12 10 0 0 1 14 14 h -72 a 10 10 0 0 1 0 -14 z"/>
+        </g>
+        <g class="cloud-drift-1" fill="#ffffff" opacity="0.65">
+          <path d="M 620 592 a 16 14 0 0 1 30 -4 a 20 17 0 0 1 36 4 a 13 11 0 0 1 14 15 h -80 a 11 11 0 0 1 0 -15 z"/>
+        </g>
+
+        <!-- 方位罗盘（全中文） -->
+        <g transform="translate(825, 675)" opacity="0.75">
+          <circle cx="0" cy="0" r="28" fill="rgba(255,253,247,0.8)" stroke="#95b8c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <polygon points="0,-20 5,-4 0,-7 -5,-4" fill="#f27c96"/>
+          <polygon points="0,20 5,4 0,7 -5,4" fill="#7fa8b8"/>
+          <text x="0" y="-32" text-anchor="middle" font-size="11" font-weight="800" fill="#466878">北</text>
+          <text x="0" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#6d8f9e">南</text>
+        </g>
+
+        <!-- 华南起点陆地（赣州 / 香港） -->
+        <g filter="url(#landShadow)">
+          <path d="M 18 525 C 72 512, 132 528, 168 568 C 188 592, 198 625, 190 658 C 182 688, 156 710, 118 725 C 72 738, 25 726, 10 698 Z"
+                fill="url(#chinaGrad)" stroke="#d9c1a7" stroke-width="2.5"/>
+          <circle cx="152" cy="672" r="7" fill="#f7e3ce" stroke="#d9c1a7" stroke-width="1.5"/>
+          <text x="48" y="556" font-size="12" font-weight="800" fill="#a8805a" opacity="0.9">华南出发地</text>
+        </g>
+
+        <!-- 海洋标注 -->
+        <text x="275" y="610" font-size="12" font-weight="700" fill="#6ba6be" opacity="0.8">东海</text>
+        <text x="355" y="340" font-size="13" font-weight="700" fill="#6ba6be" opacity="0.8">日本海</text>
+        <text x="760" y="325" font-size="13" font-weight="700" fill="#6ba6be" opacity="0.8">太平洋</text>
+        <text x="646" y="213" font-size="10.5" font-weight="800" fill="#3b7d99" opacity="0.9">津轻海峡</text>
+
+        <!-- 日本列岛（手绘风圆润轮廓） -->
+        <g filter="url(#landShadow)">
+          <!-- 九州 -->
+          <path d="M 272 575 C 292 558, 326 566, 336 592 C 344 614, 334 654, 314 672 C 294 686, 272 672, 266 644 C 260 618, 256 590, 272 575 Z"
+                fill="url(#landGrad)" stroke="#cbbda4" stroke-width="2.4"/>
+          <!-- 四国 -->
+          <path d="M 352 562 C 378 548, 412 552, 422 572 C 428 588, 412 606, 386 604 C 362 602, 344 584, 352 562 Z"
+                fill="url(#landGrad)" stroke="#cbbda4" stroke-width="2.2"/>
+          <!-- 本州（从西至东关东再北上东北与下北半岛） -->
+          <path d="M 316 530 C 336 508, 376 492, 412 478 C 436 468, 462 436, 488 416 C 508 398, 526 350, 536 308 C 542 282, 548 256, 566 244 C 580 236, 586 246, 594 246 C 602 246, 596 220, 608 214 C 622 212, 626 226, 616 246 C 618 258, 628 278, 632 308 C 636 348, 622 388, 602 414 C 594 426, 604 446, 602 468 C 598 486, 582 490, 566 480 C 556 486, 550 510, 534 516 C 516 524, 502 518, 492 508 C 472 520, 444 528, 422 526 C 398 544, 360 554, 330 548 C 316 544, 308 538, 316 530 Z"
+                fill="url(#landGrad)" stroke="#cbbda4" stroke-width="2.5"/>
+          <!-- 北海道（经典奶油黄与浅绿交融手账色） -->
+          <path d="M 594 176 C 608 164, 620 152, 618 134 C 614 118, 584 118, 586 98 C 588 80, 616 62, 646 58 C 680 54, 712 68, 738 88 C 760 104, 768 128, 756 146 C 742 162, 718 164, 696 164 C 674 166, 662 182, 646 196 C 632 204, 614 202, 598 198 C 588 194, 586 184, 594 176 Z"
+                fill="url(#hokkaidoGrad)" stroke="#c7b693" stroke-width="2.5"/>
+        </g>
+
+        <!-- 地区可爱水印标注 -->
+        <text x="580" y="346" font-size="11.5" font-weight="800" fill="#a29b82" opacity="0.72" transform="rotate(-70 580 346)">本州 · 东北</text>
+        <text x="685" y="114" font-size="13" font-weight="800" fill="#b8984c" opacity="0.78">北海道</text>
+
+        <!-- 可爱地图地标彩蛋 -->
+        <!-- Q版雪顶富士山 -->
+        <g transform="translate(450, 492)" opacity="0.96">
+          <path d="M -26 6 Q -9 -10 -5 -26 L 5 -26 Q 9 -10 26 6 Z" fill="#6b9bc3" stroke="#4a7496" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M -5 -26 L 5 -26 Q 8 -18 13 -12 Q 7 -15 4 -10 Q 0 -15 -4 -10 Q -8 -15 -13 -12 Q -8 -18 -5 -26 Z" fill="#ffffff"/>
+          <ellipse cx="0" cy="-28" rx="7" ry="2.2" fill="#ffffff" opacity="0.8"/>
+        </g>
+
+        <!-- 樱花飘落装饰（关东） -->
+        <g fill="#ffb7c5" opacity="0.9">
+          <circle class="sakura-1" cx="536" cy="436" r="3"/>
+          <circle class="sakura-2" cx="556" cy="442" r="2.6"/>
+          <circle class="sakura-3" cx="510" cy="440" r="2.8"/>
+        </g>
+
+        <!-- 大间 Q版金枪鱼小彩蛋 -->
+        <g transform="translate(632, 224)" class="tuna-hop">
+          <path d="M -12 0 C -6 -8, 8 -8, 13 0 C 8 8, -6 8, -12 0 Z" fill="#4f7ea8" stroke="#2c5375" stroke-width="1.2"/>
+          <path d="M -11 0 L -17 -5 L -16 5 Z" fill="#4f7ea8" stroke="#2c5375" stroke-width="1"/>
+          <path d="M -6 2 C 0 5, 7 4, 11 1" fill="none" stroke="#dcebf7" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="7" cy="-2" r="1.4" fill="#fff"/>
+          <circle cx="7.4" cy="-2" r="0.7" fill="#1d2c3b"/>
+        </g>
+
+        <!-- 函馆夜景闪烁小星星彩蛋 -->
+        <g fill="#ffd859" opacity="0.95">
+          <circle class="twinkle" cx="592" cy="186" r="2.5" style="animation-delay:0.1s"/>
+          <circle class="twinkle" cx="596" cy="196" r="2.2" style="animation-delay:0.8s"/>
+          <circle class="twinkle" cx="622" cy="198" r="2.4" style="animation-delay:1.4s"/>
+        </g>
+
+        <!-- 温泉热气小提示（浅虫、登别） -->
+        <g transform="translate(606, 260)" opacity="0.85">
+          <path class="steam-1" d="M -4 0 Q -2 -5 -4 -9" fill="none" stroke="#ff9c59" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="steam-2" d="M 1 0 Q 3 -6 1 -10" fill="none" stroke="#ff9c59" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(650, 152)" opacity="0.85">
+          <path class="steam-1" d="M -4 0 Q -2 -5 -4 -9" fill="none" stroke="#ff9c59" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="steam-3" d="M 2 0 Q 4 -6 2 -10" fill="none" stroke="#ff9c59" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+
+        <!-- 北海道小雪花 / 奶油点缀 -->
+        <g fill="#fffdf9" opacity="0.85">
+          <circle cx="672" cy="84" r="2.5"/>
+          <circle cx="718" cy="126" r="2.2"/>
+          <circle cx="696" cy="96" r="1.8"/>
+        </g>
+
+        <!-- 夜景遮罩层（夜行巴士 & 跨海邮轮时浮现） -->
+        <g id="nightOverlay" class="night-overlay">
+          <rect x="-120" y="-120" width="1140" height="1000" fill="url(#nightGrad)"/>
+          <!-- 月亮 -->
+          <g transform="translate(765, 165)">
+            <circle cx="0" cy="0" r="22" fill="#ffe999" opacity="0.28"/>
+            <path d="M 2 -16 A 16 16 0 1 0 16 10 A 13 13 0 1 1 2 -16 Z" fill="#fff3b0"/>
+          </g>
+          <!-- 星空 -->
+          <g fill="#fff8d6">
+            <circle class="twinkle" cx="180" cy="140" r="2.4" style="animation-delay:0s"/>
+            <circle class="twinkle" cx="290" cy="95" r="2" style="animation-delay:0.5s"/>
+            <circle class="twinkle" cx="420" cy="125" r="2.8" style="animation-delay:1.1s"/>
+            <circle class="twinkle" cx="515" cy="78" r="2.1" style="animation-delay:0.3s"/>
+            <circle class="twinkle" cx="720" cy="220" r="2.3" style="animation-delay:1.5s"/>
+            <circle class="twinkle" cx="810" cy="295" r="2.6" style="animation-delay:0.7s"/>
+            <circle class="twinkle" cx="690" cy="365" r="2" style="animation-delay:1.9s"/>
+            <circle class="twinkle" cx="790" cy="410" r="2.2" style="animation-delay:0.2s"/>
+            <circle class="twinkle" cx="260" cy="310" r="1.9" style="animation-delay:1.3s"/>
+            <circle class="twinkle" cx="130" cy="390" r="2.4" style="animation-delay:0.9s"/>
+            <circle class="twinkle" cx="380" cy="225" r="2.1" style="animation-delay:1.7s"/>
+          </g>
+          <!-- 太平洋海面波光 -->
+          <g stroke="#fff3b0" stroke-width="2" stroke-linecap="round" opacity="0.5">
+            <line x1="708" y1="265" x2="732" y2="265"/>
+            <line x1="718" y1="280" x2="748" y2="280"/>
+            <line x1="696" y1="312" x2="722" y2="312"/>
+            <line x1="670" y1="340" x2="698" y2="340"/>
+          </g>
+        </g>
+
+        <!-- 路线底层（未走虚线 & 已走实线） -->
+        <g id="routesLayer"></g>
+
+        <!-- 札幌一日支线层（钱函→小樽） -->
+        <g id="optionalLayer"></g>
+
+        <!-- 站点节点层 -->
+        <g id="stationsLayer"></g>
+
+        <!-- Q版交通工具 + 双主角动态层 -->
+        <g id="heroMover" transform="translate(78, 618)" filter="url(#softShadow)">
+          <!-- 由 JS 动态渲染当前形态 -->
+        </g>
+
+        <!-- 小人到达开心气泡 -->
+        <g id="moodBubble" transform="translate(78, 568)" opacity="0" style="transition: opacity 0.25s ease;">
+          <g class="bubble-float">
+            <rect x="-26" y="-22" width="52" height="26" rx="13" fill="#fffdf9" stroke="#f27c96" stroke-width="2"/>
+            <polygon points="-5,4 5,4 0,11" fill="#fffdf9" stroke="#f27c96" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="-7" y="1" width="14" height="5" fill="#fffdf9"/>
+            <text id="moodText" x="0" y="-4" text-anchor="middle" font-size="12" font-weight="800" fill="#c94555">出发！</text>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <!-- 右侧/底部手账攻略抽屉 -->
+    <aside class="panel">
+      <div class="panel-scroll" id="panelScroll">
+        <div class="step-dots" id="stepDots"></div>
+
+        <div class="step-header">
+          <div style="min-width:0; flex:1;">
+            <div class="step-tags" id="stepTags"></div>
+            <h2 class="step-title" id="stepTitle"></h2>
+          </div>
+          <div class="mini-stamp" id="miniStamp">
+            <div class="stamp-icon" id="stampIcon"></div>
+            <div id="stampLabel"></div>
+          </div>
+        </div>
+
+        <div class="dialogue-box">
+          <div class="dialogue-avatars">
+            <div class="avatar-dot avatar-a" title="我" style="background:#ffe2c6;">👦</div>
+            <div class="avatar-dot avatar-b" title="朋友" style="background:#cdecf7;">🧑</div>
+          </div>
+          <div class="dialogue-content" id="stepDialogue"></div>
+        </div>
+
+        <p class="desc-text" id="stepDesc"></p>
+
+        <div class="highlights" id="stepHighlights"></div>
+
+        <div class="stay-row" id="stepStay"></div>
+
+
+
+        <div class="egg-box" id="eggBox" style="display:none;"></div>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl-main">
+          <button class="btn btn-prev" id="btnPrev">⬅️ 上一站</button>
+          <button class="btn btn-next" id="btnNext">出发下一站 ➡️</button>
+        </div>
+        <div class="ctrl-sub">
+          <button class="mini-ctrl" id="btnAuto">▶️ 自动巡航</button>
+          <button class="mini-ctrl" id="btnSpeed">🐇 速度 1x</button>
+          <button class="mini-ctrl" id="btnReset">🔄 重置</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- 通关总结 / 印章墙 / 全程清单弹窗 -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalTitle">🎉 本次日本大环线通关手账</h3>
+      <button class="modal-close" id="btnModalClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+//  行程节点配置数据（TRIP_STEPS）
+//  提示：你可以直接修改下面的文字、天数、坐标、对话或印章文案来微调行程！
+// ============================================================================
+const TRIP_STEPS = [
+  {
+    id: 1,
+    short: "赣州·香港",
+    title: "出发：赣州 → 香港",
+    dayLabel: "第 1 天",
+    nights: 0,
+    coord: { x: 152, y: 668 },
+    pathFromPrev: "M 78 618 Q 116 646 152 668",
+    vehicle: "plane",
+    transportLabel: "出发集结 · ✈️",
+    desc: "从赣州出发前往香港集结！核对护照、行李、流量卡和转换插头，准备开启横跨本州与北海道的 14 晚大环线。",
+    highlights: ["行李精简好上电车", "香港机场买杯冻柠茶", "出发前合拍一张起点照"],
+    stay: "无住宿（出发准备日）",
+    speaker: "我",
+    dialogue: "东西都带齐啦！下一秒就起飞去日本，想想还有点小激动～",
+    stampIcon: "🛫",
+    stampText: "启程香港",
+    mood: "出发啦！",
+    nightMode: false,
+    egg: ""
+  },
+  {
+    id: 2,
+    short: "成田机场",
+    title: "飞往日本：香港 → 东京成田机场",
+    dayLabel: "第 1 天",
+    nights: 0,
+    coord: { x: 582, y: 466 },
+    pathFromPrev: "M 152 668 C 280 560 445 550 582 466",
+    vehicle: "plane",
+    transportLabel: "国际航班 · ✈️",
+    desc: "搭乘航班从香港跨海飞往东京成田机场。窗外白云一路铺到太平洋上，落地后顺利入境、取交通卡，准备进城！",
+    highlights: ["记得领 Suica / Pasmo 交通卡", "提前查好进新宿的电车班次", "成田机场先买瓶冰镇绿茶"],
+    stay: "衔接前往东京新宿入住",
+    speaker: "朋友",
+    dialogue: "透过舷窗看到日本海岸线了！云朵像棉花糖一样，快拿手机拍～",
+    stampIcon: "🛬",
+    stampText: "抵达成田",
+    mood: "落地日本!",
+    nightMode: false,
+    egg: ""
+  },
+  {
+    id: 3,
+    short: "新宿",
+    title: "东京新宿（住 2 晚）",
+    dayLabel: "第 1–3 天",
+    nights: 2,
+    coord: { x: 524, y: 458 },
+    pathFromPrev: "M 582 466 Q 554 456 524 458",
+    vehicle: "metro",
+    transportLabel: "机场电车 · 🚇",
+    desc: "从成田机场乘电车进入东京新宿，连住 2 晚适应节奏。前两天逛吃商圈与街景，第 3 天上午简单逛完东京市区后轻松出发。",
+    highlights: ["新宿街头夜景与拉面", "便利店宵夜打卡", "第 3 天上午市区散步采购"],
+    stay: "住宿：东京新宿（2 晚）",
+    speaker: "我",
+    dialogue: "东京的便利店也太好逛了吧，布丁、饭团、热炸鸡每样都想拿！",
+    stampIcon: "🗼",
+    stampText: "新宿打卡",
+    mood: "逛吃逛吃",
+    nightMode: false,
+    egg: ""
+  },
+  {
+    id: 4,
+    short: "镰仓七里滨",
+    title: "镰仓 & 七里滨（住 1 晚）",
+    dayLabel: "第 3 天",
+    nights: 1,
+    coord: { x: 512, y: 508 },
+    pathFromPrev: "M 524 458 Q 528 486 512 508",
+    vehicle: "monorail_enoden",
+    transportLabel: "倒挂电车+江之电 · 🚋",
+    desc: "一大早从东京出发！先体验轨道在车厢上方的「湘南单轨倒挂电车」直奔镰仓，再换乘复古绿色「江之电」沿着海浪一路开往七里滨入住。",
+    highlights: ["湘南单轨悬空摇晃超有趣", "复古绿色江之电海景窗位", "七里滨吹海风看日落"],
+    stay: "住宿：镰仓 / 七里滨（1 晚）",
+    speaker: "朋友",
+    dialogue: "哇！车厢真的挂在头顶上飞跑耶，换乘江之电一出门就是大海！",
+    stampIcon: "🌊",
+    stampText: "江之电海",
+    mood: "太治愈啦",
+    nightMode: false,
+    egg: "🚆 特色彩蛋：本段自动演示「倒挂电车」晃悠悠飞奔 → 切换「绿色江之电」沿海岸线行驶！"
+  },
+  {
+    id: 5,
+    short: "富士山",
+    title: "富士山（住 1 晚）",
+    dayLabel: "第 4 天",
+    nights: 1,
+    coord: { x: 452, y: 492 },
+    pathFromPrev: "M 512 508 Q 482 506 452 492",
+    vehicle: "jr",
+    transportLabel: "JR 火车 · 🚄",
+    desc: "乘 JR 火车前往富士山脚下，入住 1 晚。抬头就是 Q 版雪顶富士山背景，空气清凉干净，傍晚和清晨都是最棒的拍照时间。",
+    highlights: ["找个正对雪顶富士山的机位", "清晨云少最容易看见全貌", "晚上早点休息养精蓄锐"],
+    stay: "住宿：富士山脚下（1 晚）",
+    speaker: "我",
+    dialogue: "雪顶富士山真的就在眼前！好像从明信片里掉出来的一样～",
+    stampIcon: "🗻",
+    stampText: "雪顶富士",
+    mood: "超幸运!",
+    nightMode: false,
+    egg: "🗻 地图彩蛋：雪顶富士山就在小人身后，趁晴天多拍几张合照！"
+  },
+  {
+    id: 6,
+    short: "夜行巴士",
+    title: "东京 → 青森（夜行巴士，车上住 1 晚）",
+    dayLabel: "第 5 天夜",
+    nights: 1,
+    coord: { x: 558, y: 344 },
+    pathFromPrev: "M 452 492 Q 492 468 524 458 Q 548 408 558 344",
+    vehicle: "nightbus",
+    transportLabel: "夜行巴士 · 🚌",
+    desc: "先乘火车回到东京，晚上登上长途夜行巴士一路向北穿越东北夜色。车窗亮着暖黄小灯，盖好小毯子在车上睡一晚，省时又新鲜！",
+    highlights: ["提前准备眼罩、颈枕和耳塞", "车内温度偏凉记得带薄外套", "清晨拉开窗帘就能看到东北风光"],
+    stay: "住宿：夜行巴士车上（1 晚）",
+    speaker: "朋友",
+    dialogue: "哈欠～窗外全是星星和月亮，摇摇晃晃的居然有点好睡…晚安东京！",
+    stampIcon: "🌙",
+    stampText: "星夜巴士",
+    mood: "呼噜呼噜",
+    nightMode: true,
+    egg: "🌙 夜晚特效已开启：窗外切换为星空与弯月，亮着暖黄车窗一路向北！"
+  },
+  {
+    id: 7,
+    short: "青森",
+    title: "青森（住 1 晚）",
+    dayLabel: "第 6 天",
+    nights: 1,
+    coord: { x: 574, y: 272 },
+    pathFromPrev: "M 558 344 Q 566 310 574 272",
+    vehicle: "nightbus",
+    transportLabel: "清晨抵达 · 🚌",
+    desc: "次日清晨顺利抵达青森！先去吃碗热腾腾的早饭醒醒神，然后在青森市区慢悠悠逛海边、睡个舒服的补觉夜。",
+    highlights: ["苹果派与当地海鲜丼", "青森港边吹风散步", "补足睡眠恢复满血体力"],
+    stay: "住宿：青森市区（1 晚）",
+    speaker: "我",
+    dialogue: "早上好青森！下车第一口空气好清新，快去喝碗热味噌汤～",
+    stampIcon: "🍎",
+    stampText: "青森早安",
+    mood: "满血复活",
+    nightMode: false,
+    egg: ""
+  },
+  {
+    id: 8,
+    short: "浅虫温泉",
+    title: "浅虫温泉（住 1 晚）",
+    dayLabel: "第 7 天",
+    nights: 1,
+    coord: { x: 606, y: 268 },
+    pathFromPrev: "M 574 272 Q 590 264 606 268",
+    vehicle: "jr",
+    transportLabel: "海边火车 · 🚃",
+    desc: "坐短途火车来到青森海边的浅虫温泉，入住温泉旅馆泡一晚热乎乎的温泉，把前几天赶路的疲惫全都泡进热气里。",
+    highlights: ["海边小镇非常安静治愈", "头顶毛巾泡汤放松双脚", "泡完来瓶冰牛奶超满足"],
+    stay: "住宿：浅虫温泉（1 晚）",
+    speaker: "朋友",
+    dialogue: "呼～热水漫到肩膀的瞬间太幸福了，我都快泡成一颗冒泡泡的汤圆啦！",
+    stampIcon: "♨️",
+    stampText: "浅虫温泉",
+    mood: "好舒服～",
+    nightMode: false,
+    egg: "♨️ 温泉特效：两个小人已换上木桶汤池，顶着白毛巾冒热气泡汤！"
+  },
+  {
+    id: 9,
+    short: "大间",
+    title: "本州最北·大间（住 1 晚）",
+    dayLabel: "第 8 天",
+    nights: 1,
+    coord: { x: 606, y: 226 },
+    pathFromPrev: "M 606 268 Q 620 248 606 226",
+    vehicle: "bus",
+    transportLabel: "火车转山地巴士 · 🚌",
+    desc: "火车转山地巴士一路向北冲向本州最北端——大间町！这里是传说中金枪鱼的故乡，站在海岬边可以远远望见津轻海峡对面的北海道。",
+    highlights: ["打卡本州最北端石碑", "必吃新鲜大间金枪鱼", "傍晚海风很大记得防风"],
+    stay: "住宿：大间（1 晚）",
+    speaker: "我",
+    dialogue: "天呐！我们真的走到本州最北边啦！对面就是北海道了吗？",
+    stampIcon: "🐟",
+    stampText: "本州最北",
+    mood: "金枪鱼!",
+    nightMode: false,
+    egg: "🐟 彩蛋发现：地图上大间海边有一只蹦蹦跳跳的 Q版大间金枪鱼！"
+  },
+  {
+    id: 10,
+    short: "函馆",
+    title: "函馆（住 1 晚）",
+    dayLabel: "第 9 天",
+    nights: 1,
+    coord: { x: 606, y: 188 },
+    pathFromPrev: "M 606 226 Q 594 206 606 188",
+    vehicle: "ferry",
+    transportLabel: "跨海渡轮 · ⛴️",
+    desc: "登上渡轮横跨津轻海峡，跟着海鸥与船尾白浪正式踏上北海道函馆！晚上一定要看那片闪闪发光的港湾夜景。",
+    highlights: ["甲板上吹海风看海鸥", "函馆山璀璨夜景打卡", "幸运小丑汉堡 / 盐拉面"],
+    stay: "住宿：函馆（1 晚）",
+    speaker: "朋友",
+    dialogue: "渡轮离港啦！北海道你好！今晚的港湾灯光像洒了一地碎星星～",
+    stampIcon: "✨",
+    stampText: "函馆夜景",
+    mood: "到北海道啦",
+    nightMode: false,
+    egg: "✨ 地图彩蛋：函馆周边有闪烁的港湾小星光，庆祝跨海登岛！"
+  },
+  {
+    id: 11,
+    short: "札幌",
+    title: "札幌（住 2 晚）",
+    dayLabel: "第 10–11 天",
+    nights: 2,
+    coord: { x: 644, y: 118 },
+    pathFromPrev: "M 606 188 Q 618 148 644 118",
+    vehicle: "jr",
+    transportLabel: "JR 火车 · 🚄",
+    desc: "乘 JR 火车一路北上抵达札幌，住 2 晚。第一天在札幌市区逛吃休息，第二天安排超经典的一日往返支线：札幌 → 钱函（顺路下车看看海）→ 小樽 → 返回札幌。",
+    highlights: ["第一天：札幌市区汤咖喱与甜品", "第二天支线：钱函海边小站发呆", "小樽运河漫步与玻璃小店"],
+    stay: "住宿：札幌（2 晚）",
+    speaker: "我",
+    dialogue: "明天去钱函下车看看海，再去小樽吃甜品！一天把浪漫全打包～",
+    stampIcon: "🍧",
+    stampText: "小樽札幌",
+    mood: "支线走起",
+    nightMode: false,
+    egg: "🚃 支线提示：地图上已标出「札幌 ↔ 钱函 ↔ 小樽」金色虚线往返小支线，可在左上角切换显示。"
+  },
+  {
+    id: 12,
+    short: "登别温泉",
+    title: "登别温泉（住 1 晚）",
+    dayLabel: "第 12 天",
+    nights: 1,
+    coord: { x: 648, y: 162 },
+    pathFromPrev: "M 644 118 Q 656 142 648 162",
+    vehicle: "jr",
+    transportLabel: "JR 火车 · 🚄",
+    desc: "从札幌南下前往登别温泉，入住温泉酒店玩足一天！看地狱谷奇特景观，晚上再泡一次北海道暖呼呼的泉水。",
+    highlights: ["地狱谷步道与硫磺蒸汽", "登别温泉街小鬼雕像", "温泉酒店慢节奏放松泡汤"],
+    stay: "住宿：登别温泉酒店（1 晚）",
+    speaker: "朋友",
+    dialogue: "这趟第二次泡汤啦！把一整天都留给登别温泉，舒舒服服泡透放松一下～",
+    stampIcon: "👹",
+    stampText: "登别温泉",
+    mood: "泡到冒烟",
+    nightMode: false,
+    egg: "♨️ 温泉特效：两个小人已换上木桶汤池，顶着白毛巾冒热气泡汤！"
+  },
+  {
+    id: 13,
+    short: "跨海邮轮",
+    title: "苫小牧 → 大洗（跨海邮轮，船上住 1 晚）",
+    dayLabel: "第 13 天夜",
+    nights: 1,
+    coord: { x: 724, y: 292 },
+    pathFromPrev: "M 648 162 Q 664 156 674 154 C 715 190 738 242 724 292",
+    vehicle: "cruise",
+    transportLabel: "过夜大邮轮 · 🛳️",
+    desc: "前往苫小牧港登上大型跨海邮轮！在太平洋的夜色与波光中航行一整夜，次日清晨一路回到东京附近的茨城县大洗町。",
+    highlights: ["甲板看夕阳沉入太平洋", "船上餐厅边吃边看黑漆漆的大海", "听着轻轻海浪声在船舱睡一晚"],
+    stay: "住宿：太平洋跨海邮轮（1 晚）",
+    speaker: "我",
+    dialogue: "整片太平洋都是我们的星空背景！船尾的白浪花好漂亮呀～",
+    stampIcon: "🛳️",
+    stampText: "夜航邮轮",
+    mood: "海上过夜",
+    nightMode: true,
+    egg: "✨ 夜晚特效已开启：大型邮轮在太平洋波光与弯月下航行，伴着海浪起起伏伏！"
+  },
+  {
+    id: 14,
+    short: "铫子",
+    title: "铫子（本州最东端 · 住 1 晚）",
+    dayLabel: "第 14 天",
+    nights: 1,
+    coord: { x: 604, y: 454 },
+    pathFromPrev: "M 724 292 C 708 368 640 404 576 422 Q 596 436 604 454",
+    vehicle: "metro",
+    transportLabel: "邮轮靠大洗+火车 · 🚆",
+    desc: "邮轮清晨靠港茨城县大洗后，下午坐火车向东前往本州岛最东端的海边小城——铫子（犬吠埼）！赶在天黑前入住，迎接第二天清晨的海上日出限定彩蛋。",
+    highlights: ["大洗上岸后转车前往铫子", "打卡本州最东端犬吠埼灯塔", "清晨彩蛋：一起看最早日出 + 吃热干饭"],
+    stay: "住宿：铫子（1 晚）",
+    speaker: "朋友",
+    dialogue: "从大洗一路赶到本州最东边的铫子啦！明早早起看第一缕海上日出，再去干饭！",
+    stampIcon: "🌅",
+    stampText: "本州最东",
+    mood: "日出干饭!",
+    nightMode: false,
+    egg: "🌅 清晨彩蛋剧情：站在本州最东端铫子看金灿灿的海上日出 + 吃热干饭，幸福感拉满！"
+  },
+  {
+    id: 15,
+    short: "圆满返程",
+    title: "返程：铫子 → 成田机场 → 香港 → 赣州",
+    dayLabel: "第 15 天",
+    nights: 0,
+    coord: { x: 78, y: 618 },
+    pathFromPrev: "M 604 454 Q 592 462 582 466 C 430 582 268 625 152 668 Q 112 642 78 618",
+    vehicle: "plane",
+    transportLabel: "电车+返程航班 · ✈️",
+    desc: "从铫子乘电车前往东京成田机场，飞回香港再返回赣州！从本州最北（大间）到本州最东（铫子），14 晚双人大环线圆满通关！",
+    highlights: ["机场最后补买伴手礼", "把车票和印章收进手账", "打开下方通关手账看完整总结"],
+    stay: "回到温暖的家 · 圆满收官",
+    speaker: "我 & 朋友",
+    dialogue: "我们真的把日本大环线走完啦！从海风、富士山、夜行巴士到北海道邮轮，下次还要一起出发～",
+    stampIcon: "🏆",
+    stampText: "圆满通关",
+    mood: "圆满通关!",
+    nightMode: false,
+    egg: "🎉 恭喜通关！点击下方「查看通关手账」回顾满墙印章与交通方式统计！"
+  }
+];
+
+// 交通方式中文名与图标（用于结算统计）
+const TRANS_META = {
+  plane: { label: "飞机", icon: "✈️" },
+  metro: { label: "市区电车", icon: "🚇" },
+  monorail_enoden: { label: "倒挂电车/江之电", icon: "🚋" },
+  jr: { label: "JR 火车", icon: "🚄" },
+  nightbus: { label: "夜行巴士", icon: "🚌" },
+  bus: { label: "山地巴士", icon: "🚐" },
+  ferry: { label: "跨海渡轮", icon: "⛴️" },
+  cruise: { label: "过夜邮轮", icon: "🛳️" }
+};
+
+// ============================================================================
+//  状态管理
+// ============================================================================
+let state = {
+  currentIndex: 0,
+  visited: new Set([0]),
+  isMoving: false,
+  autoPlay: false,
+  speed: 1, // 1 或 2
+  showBranches: true,
+  zoomFollow: false,
+  soundOn: true
+};
+
+let animFrameId = null;
+let autoTimer = null;
+let toastTimer = null;
+let audioCtx = null;
+
+// DOM 引用
+const mapSvg = document.getElementById("mapSvg");
+const routesLayer = document.getElementById("routesLayer");
+const optionalLayer = document.getElementById("optionalLayer");
+const stationsLayer = document.getElementById("stationsLayer");
+const heroMover = document.getElementById("heroMover");
+const moodBubble = document.getElementById("moodBubble");
+const moodText = document.getElementById("moodText");
+const nightOverlay = document.getElementById("nightOverlay");
+const travelBanner = document.getElementById("travelBanner");
+const stampToast = document.getElementById("stampToast");
+
+const topSub = document.getElementById("topSub");
+const progressFill = document.getElementById("progressFill");
+const progressStat = document.getElementById("progressStat");
+const stepDots = document.getElementById("stepDots");
+const stepTags = document.getElementById("stepTags");
+const stepTitle = document.getElementById("stepTitle");
+const miniStamp = document.getElementById("miniStamp");
+const stampIcon = document.getElementById("stampIcon");
+const stampLabel = document.getElementById("stampLabel");
+const stepDialogue = document.getElementById("stepDialogue");
+const stepDesc = document.getElementById("stepDesc");
+const stepHighlights = document.getElementById("stepHighlights");
+const stepStay = document.getElementById("stepStay");
+
+const eggBox = document.getElementById("eggBox");
+
+const btnPrev = document.getElementById("btnPrev");
+const btnNext = document.getElementById("btnNext");
+const btnAuto = document.getElementById("btnAuto");
+const btnSpeed = document.getElementById("btnSpeed");
+const btnReset = document.getElementById("btnReset");
+const btnSound = document.getElementById("btnSound");
+const btnStampWall = document.getElementById("btnStampWall");
+const btnToggleBranches = document.getElementById("btnToggleBranches");
+const btnViewMode = document.getElementById("btnViewMode");
+const btnOpenList = document.getElementById("btnOpenList");
+const modalMask = document.getElementById("modalMask");
+const modalTitle = document.getElementById("modalTitle");
+const modalBody = document.getElementById("modalBody");
+const btnModalClose = document.getElementById("btnModalClose");
+
+// ============================================================================
+//  轻柔合成音效（Web Audio API，零外部音频文件）
+// ============================================================================
+function playChime(type = "stamp") {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const notes = type === "finish"
+      ? [523.25, 659.25, 783.99, 1046.5]
+      : type === "go"
+      ? [440, 554.37]
+      : [659.25, 880];
+
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now + i * 0.08);
+      gain.gain.setValueAtTime(0.001, now + i * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.08 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.08);
+      osc.stop(now + i * 0.08 + 0.26);
+    });
+  } catch (e) {
+    // 忽略浏览器音频限制
+  }
+}
+
+// ============================================================================
+//  Q版主角 + 各式交通工具 SVG 生成器
+// ============================================================================
+function chibiPairSVG(opts = {}) {
+  const { walking = false, onsen = false, small = false, sleepy = false } = opts;
+  const s = small ? 0.72 : 1;
+  const cls = walking ? "hero-walk" : onsen ? "" : "hero-bob";
+
+  const eyesA = sleepy
+    ? `<path d="M -3 -1 Q -1 1 1 -1 M 3 -1 Q 5 1 7 -1" stroke="#463a35" stroke-width="1.2" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="-2" cy="-1" r="1.4" fill="#463a35"/><circle cx="5" cy="-1" r="1.4" fill="#463a35"/>`;
+  const eyesB = sleepy
+    ? `<path d="M -4 -1 Q -2 1 0 -1 M 2 -1 Q 4 1 6 -1" stroke="#463a35" stroke-width="1.2" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="-2" cy="-1" r="1.4" fill="#463a35"/><circle cx="5" cy="-1" r="1.4" fill="#463a35"/>`;
+
+  return `
+    <g transform="scale(${s})">
+      <g class="${cls}" transform="translate(-13, 0)">
+        <!-- 我：暖橙鸭舌帽男生 -->
+        <rect x="-11" y="2" width="7" height="10" rx="3" fill="#ffad6b" stroke="#bd6f32" stroke-width="1"/>
+        <rect x="-7" y="4" width="14" height="11" rx="6" fill="#fff0d9" stroke="#b88d5e" stroke-width="1"/>
+        <circle cx="0" cy="-2" r="9.5" fill="#ffe1c9" stroke="#9e745e" stroke-width="1.1"/>
+        <!-- 利落短发 -->
+        <path d="M -9.5 -2 C -9.5 -12, 9.5 -12, 9.5 -2 L 7.5 -5 L 4 -7 L 0 -5.5 L -4 -7 L -7.5 -5 Z" fill="#4f372d"/>
+        <!-- 暖橙鸭舌帽 -->
+        <path d="M -8.5 -7.5 Q 0 -17 8.5 -7.5 Z" fill="#ff944d" stroke="#c75e1c" stroke-width="1"/>
+        <path d="M -2 -7.5 L 12.5 -6.5" fill="none" stroke="#c75e1c" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- 脸部 -->
+        ${eyesA}
+        <circle cx="-5.5" cy="1.8" r="1.9" fill="#ffa8b8" opacity="0.65"/>
+        <circle cx="8" cy="1.8" r="1.9" fill="#ffa8b8" opacity="0.65"/>
+        <path d="M 0 2 Q 1.5 4 3 2" fill="none" stroke="#8a5240" stroke-width="1.1" stroke-linecap="round"/>
+        ${onsen ? `<rect x="-6.5" y="-11" width="13" height="4.5" rx="2" fill="#ffffff" stroke="#d9cfc4" stroke-width="1"/>` : ""}
+      </g>
+      <g class="${cls}" transform="translate(13, 0)" style="animation-delay:0.14s;">
+        <!-- 朋友：海盐蓝渔夫帽 -->
+        <rect x="4" y="2" width="7" height="10" rx="3" fill="#8ad0b0" stroke="#4d8f72" stroke-width="1"/>
+        <rect x="-7" y="4" width="14" height="11" rx="6" fill="#d9f0fa" stroke="#6298b0" stroke-width="1"/>
+        <circle cx="0" cy="-2" r="9.5" fill="#ffe1c9" stroke="#9e745e" stroke-width="1.1"/>
+        <path d="M -9.5 -2 C -9 -12, 9 -12, 9.5 -2 C 7 -6, -6 -6, -9.5 -2 Z" fill="#3a4559"/>
+        <!-- 渔夫帽 -->
+        <path d="M -9 -8 Q 0 -17 9 -8 Z" fill="#5da9cc" stroke="#367694" stroke-width="1"/>
+        <path d="M -11.5 -8 Q 0 -5 11.5 -8" fill="none" stroke="#367694" stroke-width="2" stroke-linecap="round"/>
+        ${eyesB}
+        <circle cx="-5.5" cy="1.8" r="1.9" fill="#ffa8b8" opacity="0.65"/>
+        <circle cx="8" cy="1.8" r="1.9" fill="#ffa8b8" opacity="0.65"/>
+        <path d="M 0 2 Q 1.5 4 3 2" fill="none" stroke="#8a5240" stroke-width="1.1" stroke-linecap="round"/>
+        ${onsen ? `<rect x="-6.5" y="-11" width="13" height="4.5" rx="2" fill="#ffffff" stroke="#d9cfc4" stroke-width="1"/>` : ""}
+      </g>
+    </g>
+  `;
+}
+
+function getMoverSVG(mode, stepId) {
+  // 温泉站点：浅虫温泉(8) & 登别温泉(12)
+  if (mode === "onsen") {
+    return `
+      <g transform="translate(0, 2)">
+        <!-- 冒热气 -->
+        <path class="steam-1" d="M -14 -22 Q -10 -30 -14 -38" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <path class="steam-2" d="M 0 -24 Q 5 -33 0 -41" fill="none" stroke="#fff4e0" stroke-width="3.2" stroke-linecap="round"/>
+        <path class="steam-3" d="M 14 -22 Q 18 -30 14 -38" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <!-- 两个泡汤小人 -->
+        <g transform="translate(0, -10)">${chibiPairSVG({ onsen: true, small: true })}</g>
+        <!-- Q版木桶浴池 -->
+        <path d="M -26 -2 L 26 -2 L 22 14 C 12 18, -12 18, -22 14 Z" fill="#d99a5f" stroke="#99612f" stroke-width="2"/>
+        <ellipse cx="0" cy="-2" rx="26" ry="7" fill="#ffd9b3" stroke="#99612f" stroke-width="2"/>
+        <ellipse cx="0" cy="-2" rx="22" ry="4.5" fill="#9cd9ec" opacity="0.9"/>
+        <path d="M -24 5 Q 0 9 24 5" fill="none" stroke="#7d4f25" stroke-width="1.8"/>
+      </g>
+    `;
+  }
+
+  // 飞机（带云朵尾迹）
+  if (mode === "plane") {
+    return `
+      <g transform="rotate(-10)">
+        <!-- 尾迹云朵 -->
+        <circle cx="-30" cy="4" r="5" fill="#fff" opacity="0.85"/>
+        <circle cx="-40" cy="6" r="4" fill="#fff" opacity="0.65"/>
+        <circle cx="-48" cy="7" r="2.8" fill="#fff" opacity="0.45"/>
+        <!-- 机翼与机身 -->
+        <path d="M -8 -2 L -2 -18 L 6 -16 L 6 -2 Z" fill="#8ad1eb" stroke="#458ca6" stroke-width="1.5"/>
+        <path d="M -24 2 L -28 -8 L -20 -6 L -14 2 Z" fill="#f78ca2" stroke="#c95d75" stroke-width="1.3"/>
+        <path d="M -24 2 C -24 -7, 16 -9, 28 0 C 31 3, 28 8, 18 9 L -18 9 C -24 9, -24 5, -24 2 Z" fill="#ffffff" stroke="#5b96ad" stroke-width="1.8"/>
+        <!-- 小人探头 -->
+        <g transform="translate(0, -3)">${chibiPairSVG({ small: true })}</g>
+        <!-- 舷窗与彩条 -->
+        <line x1="-18" y1="5" x2="21" y2="5" stroke="#ff9c59" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+    `;
+  }
+
+  // 倒挂电车（湘南单轨）
+  if (mode === "monorail") {
+    return `
+      <g>
+        <!-- 顶部悬空轨道 -->
+        <line x1="-30" y1="-22" x2="30" y2="-22" stroke="#5b6670" stroke-width="5" stroke-linecap="round"/>
+        <g class="hang-sway">
+          <!-- 吊杆 -->
+          <rect x="-4" y="-22" width="8" height="10" fill="#707d87" stroke="#444c54" stroke-width="1.2"/>
+          <!-- 倒挂橙蓝车厢 -->
+          <rect x="-24" y="-12" width="48" height="24" rx="8" fill="#ffffff" stroke="#3c7a99" stroke-width="2"/>
+          <rect x="-24" y="-2" width="48" height="7" fill="#ff9c59"/>
+          <g transform="translate(0, -2)">${chibiPairSVG({ small: true })}</g>
+          <text x="0" y="19" text-anchor="middle" font-size="7.5" font-weight="900" fill="#d45b18">倒挂单轨</text>
+        </g>
+      </g>
+    `;
+  }
+
+  // 复古绿色江之电
+  if (mode === "enoden") {
+    return `
+      <g class="hero-bob">
+        <line x1="-32" y1="15" x2="32" y2="15" stroke="#7d8f83" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <rect x="-26" y="-8" width="52" height="22" rx="7" fill="#2f7d57" stroke="#1e543a" stroke-width="2"/>
+        <rect x="-26" y="4" width="52" height="5" fill="#f7d25b"/>
+        <rect x="-19" y="-4" width="38" height="10" rx="3" fill="#e6f7ef"/>
+        <g transform="translate(0, -3)">${chibiPairSVG({ small: true })}</g>
+        <circle cx="-15" cy="14" r="3.2" fill="#463a35"/>
+        <circle cx="15" cy="14" r="3.2" fill="#463a35"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="8" font-weight="900" fill="#216343">江之电</text>
+      </g>
+    `;
+  }
+
+  // 夜行巴士（暖黄车窗）
+  if (mode === "nightbus") {
+    return `
+      <g class="hero-bob">
+        <rect x="-28" y="-10" width="56" height="24" rx="7" fill="#3a4c7a" stroke="#1f2c4d" stroke-width="2"/>
+        <rect x="-22" y="-5" width="44" height="11" rx="3" fill="#ffe68a" stroke="#f0c243" stroke-width="1"/>
+        <g transform="translate(0, -2)">${chibiPairSVG({ small: true, sleepy: true })}</g>
+        <circle cx="24" cy="7" r="2.6" fill="#fff599"/>
+        <circle cx="-16" cy="14" r="3.8" fill="#242933"/>
+        <circle cx="16" cy="14" r="3.8" fill="#242933"/>
+        <text x="0" y="-14" text-anchor="middle" font-size="8" font-weight="900" fill="#fff3b0">zzZ 夜行巴士</text>
+      </g>
+    `;
+  }
+
+  // 山地巴士
+  if (mode === "bus") {
+    return `
+      <g class="hero-bob">
+        <rect x="-25" y="-9" width="50" height="22" rx="7" fill="#ffcf6b" stroke="#bd8622" stroke-width="2"/>
+        <rect x="-19" y="-4" width="38" height="10" rx="3" fill="#e8f7fc"/>
+        <g transform="translate(0, -2)">${chibiPairSVG({ small: true })}</g>
+        <circle cx="-14" cy="13" r="3.5" fill="#463a35"/>
+        <circle cx="14" cy="13" r="3.5" fill="#463a35"/>
+      </g>
+    `;
+  }
+
+  // 跨海渡轮 / 大型邮轮
+  if (mode === "ferry" || mode === "cruise") {
+    const big = mode === "cruise";
+    return `
+      <g class="hero-bob">
+        <!-- 白浪花 -->
+        <path d="M -34 15 Q -18 11 -2 15 T 30 15" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(0, ${big ? -12 : -8})">${chibiPairSVG({ small: true })}</g>
+        <!-- 烟囱 -->
+        <rect x="${big ? -10 : -4}" y="${big ? -18 : -14}" width="8" height="9" rx="2" fill="#f27c96" stroke="#b84862" stroke-width="1.3"/>
+        <!-- 船身 -->
+        <path d="M ${big ? -30 : -24} 2 L ${big ? 30 : 24} 2 L ${big ? 22 : 18} 13 L ${big ? -24 : -19} 13 Z" fill="#ffffff" stroke="#3c7a99" stroke-width="2"/>
+        <line x1="${big ? -26 : -20}" y1="7" x2="${big ? 26 : 20}" y2="7" stroke="${big ? "#f0c954" : "#5da9cc"}" stroke-width="3"/>
+        ${big ? `<text x="0" y="-23" text-anchor="middle" font-size="8" font-weight="900" fill="#fff3b0">过夜邮轮</text>` : ""}
+      </g>
+    `;
+  }
+
+  // JR 火车 / 市区电车
+  if (mode === "jr" || mode === "metro") {
+    const color = mode === "jr" ? "#5cb6e5" : "#ff9c59";
+    return `
+      <g class="hero-bob">
+        <!-- 速度线 -->
+        <line x1="-38" y1="-2" x2="-28" y2="-2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+        <line x1="-42" y1="6" x2="-30" y2="6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <line x1="-30" y1="15" x2="30" y2="15" stroke="#80949e" stroke-width="2" stroke-dasharray="6 4"/>
+        <rect x="-26" y="-8" width="52" height="21" rx="8" fill="#ffffff" stroke="#3f6e85" stroke-width="1.8"/>
+        <rect x="-25" y="4" width="50" height="5" fill="${color}"/>
+        <g transform="translate(0, -3)">${chibiPairSVG({ small: true })}</g>
+        <circle cx="-14" cy="13" r="3" fill="#463a35"/>
+        <circle cx="14" cy="13" r="3" fill="#463a35"/>
+      </g>
+    `;
+  }
+
+  // 默认：双人站立蹦跳
+  return `<g transform="translate(0, -8)">${chibiPairSVG({ walking: false })}</g>`;
+}
+
+// ============================================================================
+//  渲染地图路线、可选支线与站点
+// ============================================================================
+function renderRoutes() {
+  let html = "";
+  for (let i = 1; i < TRIP_STEPS.length; i++) {
+    const step = TRIP_STEPS[i];
+    const visited = state.visited.has(i);
+    const isPlane = step.vehicle === "plane";
+    const isSea = step.vehicle === "ferry" || step.vehicle === "cruise";
+    const stroke = visited
+      ? (isPlane ? "#f27c96" : isSea ? "#2e96b8" : "#ff8b4d")
+      : "#c7d4da";
+    const dash = isPlane ? "6 6" : isSea ? "7 5" : visited ? "none" : "5 6";
+    const width = visited ? 3.8 : 2.5;
+    const cls = visited && (isPlane || isSea) ? "dash-move" : "";
+    html += `<path id="route-${i}" d="${step.pathFromPrev}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${dash !== "none" ? `stroke-dasharray="${dash}"` : ""} class="${cls}" opacity="${visited ? 0.95 : 0.72}"/>`;
+  }
+  routesLayer.innerHTML = html;
+}
+
+function renderOptionalBranches() {
+  if (!state.showBranches) {
+    optionalLayer.innerHTML = "";
+    return;
+  }
+
+  // 札幌 ↔ 钱函 ↔ 小樽 一日往返支线
+  let html = `
+    <g>
+      <path d="M 644 118 Q 628 122 616 114 Q 604 110 596 102" fill="none" stroke="#d9a627" stroke-width="2.6" stroke-dasharray="4 4"/>
+      <path d="M 596 102 Q 618 96 644 118" fill="none" stroke="#d9a627" stroke-width="2" stroke-dasharray="3 5" opacity="0.7"/>
+      <circle cx="616" cy="114" r="4.5" fill="#fff3c9" stroke="#c99316" stroke-width="1.6"/>
+      <text x="615" y="131" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8f680d">钱函</text>
+      <circle cx="596" cy="102" r="5.5" fill="#ffe08a" stroke="#c99316" stroke-width="1.8"/>
+      <text x="580" y="96" text-anchor="end" font-size="10" font-weight="900" fill="#8f680d">小樽(支线)</text>
+    </g>
+  `;
+
+
+
+  optionalLayer.innerHTML = html;
+}
+
+function getLabelOffset(id) {
+  const map = {
+    1: { dx: 0, dy: 20, anchor: "middle" },
+    2: { dx: 0, dy: 19, anchor: "middle" },
+    3: { dx: 0, dy: -16, anchor: "middle" },
+    4: { dx: 10, dy: 16, anchor: "start" },
+    5: { dx: -10, dy: 15, anchor: "end" },
+    6: { dx: -12, dy: 4, anchor: "end" },
+    7: { dx: -12, dy: 4, anchor: "end" },
+    8: { dx: 12, dy: 13, anchor: "start" },
+    9: { dx: -10, dy: -10, anchor: "end" },
+    10: { dx: -12, dy: 4, anchor: "end" },
+    11: { dx: 12, dy: -6, anchor: "start" },
+    12: { dx: 14, dy: 6, anchor: "start" },
+    13: { dx: 12, dy: 5, anchor: "start" },
+    14: { dx: 13, dy: 3, anchor: "start" },
+    15: { dx: 0, dy: -15, anchor: "middle" }
+  };
+  return map[id] || { dx: 0, dy: -14, anchor: "middle" };
+}
+
+function renderStations() {
+  let html = "";
+  // 起点与返程共用赣州坐标（由第15站统一显示清晰标注）
+
+  TRIP_STEPS.forEach((step, idx) => {
+    const isCurrent = idx === state.currentIndex;
+    const isVisited = state.visited.has(idx);
+    const { x, y } = step.coord;
+    const off = getLabelOffset(step.id);
+    const fill = isCurrent ? "#ff7e42" : isVisited ? "#f78ca2" : "#ffffff";
+    const stroke = isCurrent ? "#c94c16" : isVisited ? "#c9536e" : "#8fa6b2";
+    const r = isCurrent ? 9.5 : 7;
+
+    html += `
+      <g class="station-node" data-idx="${idx}" transform="translate(${x}, ${y})">
+        ${isCurrent ? `<circle class="active-ring" cx="0" cy="0" r="13" fill="none" stroke="#ff9c59" stroke-width="2.5"/>` : ""}
+        <circle class="pin-core" cx="0" cy="0" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/>
+        ${isCurrent ? `<circle cx="0" cy="0" r="3" fill="#fff"/>` : ""}
+        <text x="${off.dx}" y="${off.dy}" text-anchor="${off.anchor}"
+              font-size="${isCurrent ? 12 : 10.5}" font-weight="${isCurrent ? 900 : 800}"
+              fill="${isCurrent ? "#b84414" : "#4a3e38"}"
+              paint-order="stroke" stroke="#fffdf7" stroke-width="3.5" stroke-linejoin="round">
+          ${idx === 14 ? "赣州(返程)" : step.short}
+        </text>
+      </g>
+    `;
+  });
+
+  stationsLayer.innerHTML = html;
+  stationsLayer.querySelectorAll(".station-node").forEach(el => {
+    el.addEventListener("click", () => {
+      const idx = Number(el.dataset.idx);
+      goToStep(idx, true);
+    });
+  });
+}
+
+// ============================================================================
+//  视角切换（全景 / 跟随）
+// ============================================================================
+function updateCamera(targetCoord) {
+  if (!state.zoomFollow) {
+    mapSvg.setAttribute("viewBox", "0 0 900 760");
+    return;
+  }
+  const w = 440;
+  const h = 370;
+  let vx = targetCoord.x - w / 2;
+  let vy = targetCoord.y - h / 2;
+  vx = Math.max(0, Math.min(900 - w, vx));
+  vy = Math.max(0, Math.min(760 - h, vy));
+  mapSvg.setAttribute("viewBox", `${vx.toFixed(1)} ${vy.toFixed(1)} ${w} ${h}`);
+}
+
+// ============================================================================
+//  小人沿真实曲线平滑移动动画
+// ============================================================================
+function showMood(text, x, y) {
+  moodText.textContent = text;
+  moodBubble.setAttribute("transform", `translate(${x}, ${y - 42})`);
+  moodBubble.style.opacity = "1";
+}
+
+function hideMood() {
+  moodBubble.style.opacity = "0";
+}
+
+function showToast(text) {
+  clearTimeout(toastTimer);
+  stampToast.textContent = text;
+  stampToast.classList.add("show");
+  toastTimer = setTimeout(() => stampToast.classList.remove("show"), 2000);
+}
+
+function placeHeroAtStation(idx) {
+  const step = TRIP_STEPS[idx];
+  const { x, y } = step.coord;
+  heroMover.setAttribute("transform", `translate(${x}, ${y - 10})`);
+  const isOnsen = step.id === 8 || step.id === 12;
+  const isNight = step.nightMode;
+  const mode = isOnsen
+    ? "onsen"
+    : isNight && (step.vehicle === "nightbus" || step.vehicle === "cruise")
+    ? step.vehicle
+    : "stand";
+  heroMover.innerHTML = getMoverSVG(mode, step.id);
+  showMood(step.mood, x, y - 4);
+  nightOverlay.classList.toggle("on", !!step.nightMode);
+  updateCamera(step.coord);
+}
+
+function animateBetween(fromIdx, toIdx, onDone) {
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  hideMood();
+  state.isMoving = true;
+
+  // 若跨多站点击跳转，直接取起止点平滑弧线或本段真实路径
+  let d = "";
+  let vehicle = TRIP_STEPS[toIdx].vehicle;
+  if (toIdx === fromIdx + 1) {
+    d = TRIP_STEPS[toIdx].pathFromPrev;
+  } else {
+    const a = TRIP_STEPS[fromIdx].coord;
+    const b = TRIP_STEPS[toIdx].coord;
+    const mx = (a.x + b.x) / 2;
+    const my = (a.y + b.y) / 2 - 42;
+    d = `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`;
+  }
+
+  // 创建临时 SVG Path 用于精确曲线采样
+  const tempPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  tempPath.setAttribute("d", d);
+  const totalLen = tempPath.getTotalLength();
+
+  const targetStep = TRIP_STEPS[toIdx];
+  const isSpecialMonorail = toIdx === 3; // 镰仓：倒挂电车 → 江之电
+  const baseDuration = toIdx === fromIdx + 1
+    ? (isSpecialMonorail ? 2100 : targetStep.vehicle === "cruise" || targetStep.vehicle === "plane" ? 1900 : 1450)
+    : 1100;
+  const duration = baseDuration / state.speed;
+
+  // 开启夜晚特效与提示横幅
+  nightOverlay.classList.toggle("on", !!targetStep.nightMode);
+  travelBanner.textContent = `${targetStep.transportLabel} 前往：${targetStep.short}`;
+  travelBanner.classList.add("show");
+  playChime("go");
+
+  let currentMode = isSpecialMonorail ? "monorail" : vehicle;
+  heroMover.innerHTML = getMoverSVG(currentMode, targetStep.id);
+
+  const startTime = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - startTime) / duration);
+    // 缓入缓出曲线
+    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const pt = tempPath.getPointAtLength(eased * totalLen);
+
+    // 镰仓段落后半段自动从倒挂电车切换成复古绿色江之电！
+    if (isSpecialMonorail && t > 0.52 && currentMode !== "enoden") {
+      currentMode = "enoden";
+      heroMover.innerHTML = getMoverSVG("enoden", targetStep.id);
+      travelBanner.textContent = "🚋 换乘绿色江之电沿海岸前往七里滨！";
+    }
+
+    heroMover.setAttribute("transform", `translate(${pt.x}, ${pt.y - 6})`);
+    if (state.zoomFollow) updateCamera(pt);
+
+    if (t < 1) {
+      animFrameId = requestAnimationFrame(frame);
+    } else {
+      state.isMoving = false;
+      travelBanner.classList.remove("show");
+      onDone();
+    }
+  }
+  animFrameId = requestAnimationFrame(frame);
+}
+
+// ============================================================================
+//  核心跳转与 UI 更新
+// ============================================================================
+function getVisitedNights() {
+  let total = 0;
+  state.visited.forEach(idx => {
+    total += TRIP_STEPS[idx].nights || 0;
+  });
+  return total;
+}
+
+function updatePanelUI() {
+  const step = TRIP_STEPS[state.currentIndex];
+  const nightsSoFar = getVisitedNights();
+  const visitedCount = state.visited.size;
+
+  // 顶部状态栏
+  topSub.textContent = `${step.dayLabel} · 累计 ${nightsSoFar} 晚 · ${step.short}`;
+  progressFill.style.width = `${(visitedCount / TRIP_STEPS.length) * 100}%`;
+  progressStat.innerHTML = `已打卡 <strong>${visitedCount} / ${TRIP_STEPS.length}</strong> 站 · 住宿 <strong>${nightsSoFar} / 14</strong> 晚`;
+
+  // 进度小圆点
+  stepDots.innerHTML = TRIP_STEPS.map((s, idx) => {
+    const cls = idx === state.currentIndex ? "current" : state.visited.has(idx) ? "visited" : "";
+    return `<button class="step-dot ${cls}" data-dot="${idx}" title="${s.title}">${s.id}</button>`;
+  }).join("");
+  stepDots.querySelectorAll(".step-dot").forEach(btn => {
+    btn.addEventListener("click", () => goToStep(Number(btn.dataset.dot), true));
+  });
+  const activeDot = stepDots.querySelector(".current");
+  if (activeDot) activeDot.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+  // 标签与标题
+  stepTags.innerHTML = `
+    <span class="tag tag-day">📅 ${step.dayLabel}</span>
+    <span class="tag tag-night">${step.nights > 0 ? `🛏️ 住 ${step.nights} 晚` : "🚀 交通/起终点"}</span>
+    <span class="tag tag-trans">${step.transportLabel}</span>
+  `;
+  stepTitle.textContent = `${step.id}. ${step.title}`;
+
+  // 印章
+  stampIcon.textContent = step.stampIcon;
+  stampLabel.textContent = step.stampText;
+  miniStamp.classList.toggle("stamped", state.visited.has(state.currentIndex));
+
+  // 对话 & 正文 & 亮点 & 住宿
+  stepDialogue.innerHTML = `<span class="dialogue-speaker">${step.speaker}：</span>“${step.dialogue}”`;
+  stepDesc.textContent = step.desc;
+  stepHighlights.innerHTML = step.highlights.map(h => `<span class="hl-item">✨ ${h}</span>`).join("");
+  stepStay.innerHTML = `🏡 ${step.stay}`;
+
+
+
+  // 彩蛋提示
+  if (step.egg) {
+    eggBox.style.display = "block";
+    eggBox.textContent = step.egg;
+  } else {
+    eggBox.style.display = "none";
+  }
+
+  // 按钮状态
+  btnPrev.disabled = state.currentIndex === 0;
+  if (state.currentIndex === TRIP_STEPS.length - 1) {
+    btnNext.textContent = "🎉 查看通关手账";
+    btnNext.className = "btn btn-summary";
+  } else {
+    btnNext.textContent = "出发下一站 ➡️";
+    btnNext.className = "btn btn-next";
+  }
+
+  // 滚动回卡片顶部（适配手机端）
+  document.getElementById("panelScroll").scrollTop = 0;
+}
+
+function goToStep(targetIdx, withAnim = true) {
+  if (targetIdx < 0 || targetIdx >= TRIP_STEPS.length) return;
+  if (targetIdx === state.currentIndex && !state.isMoving) {
+    updatePanelUI();
+    return;
+  }
+  const prevIdx = state.currentIndex;
+  const isNewStamp = !state.visited.has(targetIdx);
+
+  if (withAnim && prevIdx !== targetIdx) {
+    state.currentIndex = targetIdx;
+    renderStations();
+    animateBetween(prevIdx, targetIdx, () => {
+      state.visited.add(targetIdx);
+      renderRoutes();
+      renderOptionalBranches();
+      renderStations();
+      placeHeroAtStation(targetIdx);
+      updatePanelUI();
+      if (isNewStamp) {
+        const s = TRIP_STEPS[targetIdx];
+        showToast(`${s.stampIcon} 盖章成功：${s.stampText}`);
+        playChime(targetIdx === TRIP_STEPS.length - 1 ? "finish" : "stamp");
+      }
+      if (targetIdx === TRIP_STEPS.length - 1 && !state.autoPlay) {
+        setTimeout(() => openSummaryModal("summary"), 550);
+      }
+    });
+  } else {
+    state.currentIndex = targetIdx;
+    state.visited.add(targetIdx);
+    renderRoutes();
+    renderOptionalBranches();
+    renderStations();
+    placeHeroAtStation(targetIdx);
+    updatePanelUI();
+  }
+}
+
+// ============================================================================
+//  自动巡航控制
+// ============================================================================
+function stopAutoPlay() {
+  state.autoPlay = false;
+  clearTimeout(autoTimer);
+  btnAuto.textContent = "▶️ 自动巡航";
+  btnAuto.classList.remove("on");
+}
+
+function scheduleNextAuto() {
+  if (!state.autoPlay) return;
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => {
+    if (!state.autoPlay) return;
+    if (state.isMoving) {
+      scheduleNextAuto();
+      return;
+    }
+    if (state.currentIndex < TRIP_STEPS.length - 1) {
+      goToStep(state.currentIndex + 1, true);
+      scheduleNextAuto();
+    } else {
+      stopAutoPlay();
+      setTimeout(() => openSummaryModal("summary"), 500);
+    }
+  }, 2600 / state.speed);
+}
+
+// ============================================================================
+//  弹窗：通关手账 / 印章墙 / 完整行程清单
+// ============================================================================
+function computeTransStats() {
+  const counts = {};
+  TRIP_STEPS.forEach(s => {
+    if (s.id === 1) return; // 第1站为出发集结，单独计
+    counts[s.vehicle] = (counts[s.vehicle] || 0) + 1;
+  });
+  return counts;
+}
+
+function openSummaryModal(mode = "summary") {
+  const totalNights = TRIP_STEPS.reduce((sum, s) => sum + (s.nights || 0), 0);
+  const counts = computeTransStats();
+
+  if (mode === "stamps") {
+    modalTitle.textContent = "💮 我的日本旅行印章墙";
+  } else if (mode === "list") {
+    modalTitle.textContent = "📋 全程 15 站行程清单";
+  } else {
+    modalTitle.textContent = "🎉 本次日本大环线通关手账";
+  }
+
+  const stampsHTML = TRIP_STEPS.map((s, idx) => {
+    const got = state.visited.has(idx);
+    return `
+      <div class="wall-stamp ${got ? "collected" : ""}" data-jump="${idx}">
+        <div class="ws-ico">${got ? s.stampIcon : "❔"}</div>
+        <div>${s.stampText}</div>
+      </div>
+    `;
+  }).join("");
+
+  const transHTML = Object.entries(counts).map(([k, v]) => {
+    const m = TRANS_META[k] || { label: k, icon: "🎫" };
+    return `<div class="trans-card"><span>${m.icon} ${m.label}</span><span class="cnt">${v} 段</span></div>`;
+  }).join("");
+
+  const itinHTML = TRIP_STEPS.map((s, idx) => `
+    <div class="itin-row" data-jump="${idx}">
+      <div class="itin-left">
+        <div class="itin-idx">${s.id}</div>
+        <div class="itin-name">${s.title}</div>
+      </div>
+      <div class="itin-meta">${s.nights > 0 ? `住 ${s.nights} 晚` : s.dayLabel} ${state.visited.has(idx) ? "✅" : ""}</div>
+    </div>
+  `).join("");
+
+  modalBody.innerHTML = `
+    <div class="summary-hero">
+      <div><div class="stat-num">${state.visited.size}/${TRIP_STEPS.length}</div><div class="stat-lbl">已打卡站点</div></div>
+      <div><div class="stat-num">${totalNights}</div><div class="stat-lbl">累计住宿晚数</div></div>
+      <div><div class="stat-num">15天</div><div class="stat-lbl">本州北海道环线</div></div>
+    </div>
+    ${mode !== "list" ? `<div class="sec-title">💮 纪念印章墙（点击可直达对应站点）</div><div class="stamp-wall">${stampsHTML}</div>` : ""}
+    ${mode === "summary" ? `<div class="sec-title">🚀 交通方式统计</div><div class="trans-grid">${transHTML}</div>` : ""}
+    <div class="sec-title">🗺️ 完整行程清单（点击跳转查看）</div>
+    <div class="itin-list">${itinHTML}</div>
+  `;
+
+  modalBody.querySelectorAll("[data-jump]").forEach(el => {
+    el.addEventListener("click", () => {
+      modalMask.classList.remove("open");
+      goToStep(Number(el.dataset.jump), true);
+    });
+  });
+
+  modalMask.classList.add("open");
+}
+
+// ============================================================================
+//  绑定事件
+// ============================================================================
+btnPrev.addEventListener("click", () => {
+  stopAutoPlay();
+  if (state.currentIndex > 0) goToStep(state.currentIndex - 1, true);
+});
+
+btnNext.addEventListener("click", () => {
+  stopAutoPlay();
+  if (state.currentIndex < TRIP_STEPS.length - 1) {
+    goToStep(state.currentIndex + 1, true);
+  } else {
+    openSummaryModal("summary");
+  }
+});
+
+btnAuto.addEventListener("click", () => {
+  if (state.autoPlay) {
+    stopAutoPlay();
+  } else {
+    state.autoPlay = true;
+    btnAuto.textContent = "⏸️ 暂停巡航";
+    btnAuto.classList.add("on");
+    if (state.currentIndex === TRIP_STEPS.length - 1) {
+      goToStep(0, false);
+    }
+    scheduleNextAuto();
+  }
+});
+
+btnSpeed.addEventListener("click", () => {
+  state.speed = state.speed === 1 ? 2 : 1;
+  btnSpeed.textContent = state.speed === 2 ? "⚡ 速度 2x" : "🐇 速度 1x";
+  btnSpeed.classList.toggle("on", state.speed === 2);
+});
+
+btnReset.addEventListener("click", () => {
+  stopAutoPlay();
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  state.isMoving = false;
+  state.visited = new Set([0]);
+  state.currentIndex = 0;
+  travelBanner.classList.remove("show");
+  renderRoutes();
+  renderOptionalBranches();
+  renderStations();
+  placeHeroAtStation(0);
+  updatePanelUI();
+  showToast("🔄 已回到出发起点：赣州 → 香港");
+});
+
+btnSound.addEventListener("click", () => {
+  state.soundOn = !state.soundOn;
+  btnSound.textContent = state.soundOn ? "🔔 音效" : "🔕 静音";
+  btnSound.classList.toggle("active", !state.soundOn);
+});
+
+btnToggleBranches.addEventListener("click", () => {
+  state.showBranches = !state.showBranches;
+  btnToggleBranches.textContent = state.showBranches ? "🗺️ 小樽支线：显示" : "🗺️ 小樽支线：隐藏";
+  btnToggleBranches.classList.toggle("branch-on", state.showBranches);
+  btnToggleBranches.classList.toggle("off", !state.showBranches);
+  renderOptionalBranches();
+});
+
+btnViewMode.addEventListener("click", () => {
+  state.zoomFollow = !state.zoomFollow;
+  btnViewMode.textContent = state.zoomFollow ? "🔎 视角：跟随" : "🔍 视角：全景";
+  btnViewMode.classList.toggle("branch-on", state.zoomFollow);
+  updateCamera(TRIP_STEPS[state.currentIndex].coord);
+});
+
+
+
+btnStampWall.addEventListener("click", () => openSummaryModal("stamps"));
+btnOpenList.addEventListener("click", () => openSummaryModal("list"));
+btnModalClose.addEventListener("click", () => modalMask.classList.remove("open"));
+modalMask.addEventListener("click", (e) => {
+  if (e.target === modalMask) modalMask.classList.remove("open");
+});
+
+// 初始化启动
+renderRoutes();
+renderOptionalBranches();
+renderStations();
+placeHeroAtStation(0);
+updatePanelUI();
+</script>
+</body>
+</html>
